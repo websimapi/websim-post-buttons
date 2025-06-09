@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const postButton = document.getElementById('post-button');
     const feedButton = document.getElementById('feed-button');
     const indicator = document.getElementById('indicator');
 
@@ -8,13 +9,14 @@ document.addEventListener('DOMContentLoaded', () => {
         indicator.textContent = notificationCount;
     }
 
+    if (postButton) {
+        postButton.addEventListener('click', () => {
+            postButton.remove();
+        });
+    }
+
     if (feedButton) {
         feedButton.addEventListener('click', () => {
-            const postButton = document.getElementById('post-button');
-            if (postButton) {
-                postButton.remove();
-            }
-
             if (notificationCount > 1) {
                 notificationCount--;
                 if (indicator) {
@@ -25,3 +27,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
