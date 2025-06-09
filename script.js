@@ -10,6 +10,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (feedButton) {
         feedButton.addEventListener('click', () => {
+            const postButton = document.getElementById('post-button');
+            if (postButton) {
+                postButton.remove();
+            }
+
             if (notificationCount > 1) {
                 notificationCount--;
                 if (indicator) {
@@ -20,4 +25,3 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
-
